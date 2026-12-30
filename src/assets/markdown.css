@@ -91,6 +91,28 @@
     accent-color: var(--moire-accent);
 }
 
+/* Chromium ignores accent-color on disabled checkboxes and paints them gray, so a
+   ticked one looks much like an empty one. Draw the read-only ticked box by hand:
+   the same accent fill and check, faded to show it is not clickable. */
+.pr-markdown .pr-task-checkbox:checked:disabled {
+    display: inline-grid;
+    place-content: center;
+    width: 13px;
+    height: 13px;
+    appearance: none;
+    background: var(--moire-accent);
+    border-radius: 2.5px;
+    opacity: 0.65;
+}
+
+.pr-markdown .pr-task-checkbox:checked:disabled::before {
+    width: 9px;
+    height: 9px;
+    content: '';
+    background: var(--moire-check-fg);
+    clip-path: polygon(14% 47%, 4% 58%, 38% 90%, 97% 22%, 85% 12%, 37% 68%);
+}
+
 /* The label around each checkbox: 6px of padding on every side widens the click
    area, and the matching negative margin keeps the box where it was (with the
    0.5em gap before the item's text). */
